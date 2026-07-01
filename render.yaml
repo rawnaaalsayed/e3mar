@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: sioula-e3mar
+    runtime: node
+    plan: free
+    buildCommand: cd FrontEnd && npm install && npm run build && cd ../BackEnd && npm install
+    startCommand: cd BackEnd && npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASS
+        generateValue: true
+    healthCheckPath: /api/health
