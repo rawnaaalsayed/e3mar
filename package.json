@@ -1,16 +1,13 @@
 {
-  "name": "sioula-backend",
+  "name": "sioula-e3mar",
+  "private": true,
   "version": "1.0.0",
-  "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
-  },
-  "dependencies": {
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.21.0",
-    "jsonwebtoken": "^9.0.2",
-    "pg": "^8.13.0"
+    "install:all": "npm install --prefix FrontEnd && npm install --prefix BackEnd",
+    "build": "npm run build --prefix FrontEnd",
+    "start": "npm start --prefix BackEnd",
+    "dev:api": "npm run dev --prefix BackEnd",
+    "dev:web": "npm run dev --prefix FrontEnd",
+    "build:start": "npm run build && npm start"
   }
 }
